@@ -1,1 +1,9 @@
 .claude/
+# keys never go on GitHub
+.env
+.env.local
+.env*.local
+# made by build.mjs
+config.js
+dist/
+.vercel

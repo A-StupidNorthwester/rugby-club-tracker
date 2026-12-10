@@ -119,8 +119,24 @@ function sample() {
 let canSave = true, state;
 try { state = JSON.parse(localStorage.getItem(KEY)); } catch { canSave = false; }
 if (!state || !Array.isArray(state.players)) state = sample();
+/* ---------- Supabase (online database + login) ----------
+   config.js is made from the .env.local file (on your laptop) or from
+   Vercel's environment variables (online). Without it the app runs in
+   "this browser only" mode, which is how the Claude artifact works. */
+const CFG = window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url && window.SUPABASE_CONFIG.key ? window.SUPABASE_CONFIG : null;
+let db = null, user = null, cloudTimer = null;
+function cloudSave() {
+  if (!db || !user) return;
+  clearTimeout(cloudTimer);
+  $('saveNote').textContent = 'Saving to your account…';
+  cloudTimer = setTimeout(async () => {
+    const { error } = await db.from('tracker_data').upsert({ user_id: user.id, data: state, updated_at: new Date().toISOString() });
+    $('saveNote').textContent = error ? 'Could not save online: ' + error.message + ' Your changes are kept in this browser.' : 'Saved to your account (' + user.email + ').';
+  }, 600);                                  // wait for typing to pause, then save once
+}
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); canSave = true; } catch { canSave = false; }
+  if (db && user) return cloudSave();
   $('saveNote').textContent = canSave ? 'Saved in this browser.' : 'This browser is not letting the page save. Use "Copy backup" on the Squad tab to keep your data.';
 }
 const player = () => state.players.find(p => p.id === state.currentId) || state.players[0];
@@ -444,7 +460,68 @@ $('resetData').addEventListener('click', () => {
 const stackObs = new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, q = c; while (q = q.previousElementSibling) i += q.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } });
 stackObs.observe(document.body, { childList: true, subtree: true });
 
-fillEventForm(null);
-render();
-route();
+/* ---------- login screen ---------- */
+let signUpMode = false;
+function showLogin(msg) {
+  document.body.classList.add('locked');
+  $('login').hidden = false;
+  $('loginMsg').textContent = msg || '';
+  $('account').hidden = true;
+}
+function setMode(up) {
+  signUpMode = up;
+  $('loginTitle').textContent = up ? 'Create your account' : 'Sign in';
+  $('loginBtn').textContent = up ? 'Create account' : 'Sign in';
+  $('loginSwap').textContent = up ? 'Have an account? Sign in' : 'New here? Create an account';
+  $('lPass').autocomplete = up ? 'new-password' : 'current-password';
+  $('loginMsg').textContent = '';
+}
+async function openAccount(u) {
+  user = u;
+  $('loginMsg').textContent = 'Loading your squad…';
+  const { data, error } = await db.from('tracker_data').select('data').eq('user_id', u.id).maybeSingle();
+  if (error) { showLogin('Signed in, but the database answered: ' + error.message + ' Has supabase/schema.sql been run?'); return; }
+  if (data && data.data && Array.isArray(data.data.players)) state = data.data;   // saved online before
+  // first sign-in: keep what is in this browser (or the sample squad) and save it to the account
+  document.body.classList.remove('locked');
+  $('login').hidden = true;
+  $('account').hidden = false;
+  $('whoEmail').textContent = u.email;
+  fillEventForm(null); render(); route();
+}
+$('loginSwap').addEventListener('click', () => setMode(!signUpMode));
+$('loginForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const email = $('lEmail').value.trim(), password = $('lPass').value;
+  if (password.length < 6) { $('loginMsg').textContent = 'Passwords need at least 6 characters.'; return; }
+  $('loginBtn').disabled = true; $('loginMsg').textContent = signUpMode ? 'Creating your account…' : 'Signing in…';
+  const { data, error } = signUpMode ? await db.auth.signUp({ email, password }) : await db.auth.signInWithPassword({ email, password });
+  $('loginBtn').disabled = false;
+  if (error) { $('loginMsg').textContent = /fetch/i.test(error.message) ? 'Could not reach the database. Check your internet connection, or the Supabase URL in the settings.' : error.message; return; }
+  if (!data.session) { $('loginMsg').textContent = 'Account created, but Supabase wants the email confirmed first. Turn off "Confirm email" in Supabase (Authentication > Sign In / Providers), or confirm from your inbox.'; return; }
+  $('lPass').value = '';
+  openAccount(data.session.user);
+});
+$('signOut').addEventListener('click', async () => {
+  clearTimeout(cloudTimer);
+  await db.auth.signOut();
+  user = null;
+  try { localStorage.removeItem(KEY); } catch {}     // don't leave this account's data on a shared computer
+  state = sample();
+  setMode(false); showLogin('Signed out.');
+});
+
+function loadScript(src) {
+  return new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+}
+async function boot() {
+  if (!CFG) { $('account').hidden = true; fillEventForm(null); render(); route(); return; }
+  showLogin('Connecting…');
+  try { await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'); }
+  catch { showLogin('Could not load the Supabase library. Check your internet connection and refresh.'); return; }
+  db = window.supabase.createClient(CFG.url, CFG.key);
+  const { data } = await db.auth.getSession();
+  if (data.session) openAccount(data.session.user); else { setMode(false); showLogin(''); }
+}
+boot();
 }

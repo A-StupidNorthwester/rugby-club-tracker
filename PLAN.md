@@ -34,5 +34,8 @@
 - [x] Loop 2: clash detection + weekly hours + suggested gym slots
 - [x] Loop 3: position standards + fitness goals + test log
 - [x] Loop 4: squad/coach view + team practice editor + backup/import
-- [ ] Next: shared online data so coach and players see the same squad (needs a server/database)
+- [x] Loop 5 (6-2-2 deck): Supabase login (email + password, no email confirmation) and saving each
+      account's tracker online (`supabase/schema.sql`, table `tracker_data`, Row Level Security).
+      Vercel hosting: `build.mjs` turns the env variables into `config.js` and builds `dist/`.
+- [ ] Next: one shared squad that the coach and every player see (team + membership tables)
 - [ ] Next: reminders/notifications before practice

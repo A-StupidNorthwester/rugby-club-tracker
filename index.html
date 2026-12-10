@@ -19,10 +19,28 @@
       <p class="sub">Fitness by position, and a week that fits practice, class and work.</p>
     </div>
   </div>
-  <label class="who">Player
-    <select id="playerSel" aria-label="Choose player"></select>
-  </label>
+  <div class="headr">
+    <label class="who">Player
+      <select id="playerSel" aria-label="Choose player"></select>
+    </label>
+    <div id="account" class="account" hidden>
+      <span id="whoEmail"></span>
+      <button type="button" id="signOut">Sign out</button>
+    </div>
+  </div>
 </header>
+
+<section id="login" class="login band" hidden>
+  <form id="loginForm" class="card" autocomplete="on">
+    <h2 id="loginTitle">Sign in</h2>
+    <p class="hint">Your schedule, goals and squad are saved to your account, so they are there on any device.</p>
+    <label>Email <input type="email" id="lEmail" required autocomplete="email"></label>
+    <label>Password <input type="password" id="lPass" required minlength="6" autocomplete="current-password"></label>
+    <p class="err" id="loginMsg" role="status"></p>
+    <button type="submit" class="primary" id="loginBtn">Sign in</button>
+    <button type="button" class="link swap" id="loginSwap">New here? Create an account</button>
+  </form>
+</section>
 
 <nav class="tabs scroll" aria-label="Sections">
   <a href="#schedule" data-tab="schedule">My week</a>
@@ -174,6 +192,7 @@
   <p>Made for MIS325, Washington State University.</p>
 </footer>
 
+<script src="config.js" onerror="void 0"></script>
 <script src="app.js"></script>
 </body>
 </html>

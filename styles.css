@@ -75,6 +75,16 @@ summary{font-family:var(--head);font-size:22px;font-weight:700;cursor:pointer;mi
 .ev.sel{outline:3px solid #ffd24d;z-index:3}
 .daylist{display:none}
 
+/* login + account */
+.headr{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.account{display:flex;align-items:center;gap:10px;font-size:14px}
+.account span{opacity:.9;overflow-wrap:anywhere}
+.account button{background:transparent;color:#fff;border-color:#3c7a5a}
+body.locked .tabs,body.locked main,body.locked .headr{display:none}
+.login{display:flex;justify-content:center}
+.login .card{width:min(100%,420px);margin:0}
+.login .swap{margin-top:14px;min-height:44px}
+
 /* hours bars */
 .bars .br{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
 .bars .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}

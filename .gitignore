@@ -8,3 +8,5 @@ node_modules/
 .next/
 next-env.d.ts
 .vercel
+# class papers (contain the test account) - not for the public repo
+report/

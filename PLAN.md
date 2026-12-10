@@ -1,5 +1,7 @@
 # Step 2 – Plan: Rugby Club Tracker
 
+Live site: https://rugby-club-tracker.vercel.app · Code: https://github.com/A-StupidNorthwester/rugby-club-tracker
+
 ## Tech spec
 - Plain **HTML, CSS, JavaScript** – `index.html`, `styles.css`, `app.js`. No build step, no server needed.
 - Runs locally (open `index.html`) and can be shared as a Claude **artifact** link.

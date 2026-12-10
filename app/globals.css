@@ -10,10 +10,10 @@ LAYOUT: header band in green, tabs, then the working view at the top of every ta
   --ink:light-dark(#14201a,#e9f1ec);--muted:light-dark(#506259,#9fb5a9);
   --pitch:#0f5132;--pitch2:#0b3d26;--chalk:#ffffff;--red:#c8312a;--ball:#c8312a;
   --c-practice:#0f5132;--c-match:#c8312a;--c-class:#2f5fb3;--c-work:#a35c00;--c-study:#6b4fa3;--c-gym:#127c7c;--c-other:#5b6670;
-  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--hour:40px}
+  --head:var(--font-head),"Barlow Condensed","Arial Narrow",Arial,sans-serif;--hour:40px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body),Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;text-wrap:balance}
@@ -80,7 +80,6 @@ summary{font-family:var(--head);font-size:22px;font-weight:700;cursor:pointer;mi
 .account{display:flex;align-items:center;gap:10px;font-size:14px}
 .account span{opacity:.9;overflow-wrap:anywhere}
 .account button{background:transparent;color:#fff;border-color:#3c7a5a}
-body.locked .tabs,body.locked main,body.locked .headr{display:none}
 .login{display:flex;justify-content:center}
 .login .card{width:min(100%,420px);margin:0}
 .login .swap{margin-top:14px;min-height:44px}
@@ -137,3 +136,4 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
 @media(prefers-reduced-motion:no-preference){.metric .meter i{transition:width .5s ease}}
+.slots .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}

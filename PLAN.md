@@ -3,8 +3,8 @@
 Live site: https://rugby-club-tracker.vercel.app · Code: https://github.com/A-StupidNorthwester/rugby-club-tracker
 
 ## Tech spec
-- Plain **HTML, CSS, JavaScript** – `index.html`, `styles.css`, `app.js`. No build step, no server needed.
-- Runs locally (open `index.html`) and can be shared as a Claude **artifact** link.
+- **Next.js** (React) app in `app/`, `components/`, `lib/`. Run locally with `npm run dev`.
+- Hosted on Vercel from GitHub; data in Supabase (login + saved tracker per account).
 - Data is saved in the browser (`localStorage`), with Copy / Import of a JSON backup.
 
 ## Screens (tabs, each has its own link: `#schedule`, `#goals`, `#squad`, `#standards`)
@@ -39,5 +39,8 @@ Live site: https://rugby-club-tracker.vercel.app · Code: https://github.com/A-S
 - [x] Loop 5 (6-2-2 deck): Supabase login (email + password, no email confirmation) and saving each
       account's tracker online (`supabase/schema.sql`, table `tracker_data`, Row Level Security).
       Vercel hosting: `build.mjs` turns the env variables into `config.js` and builds `dist/`.
+- [x] Loop 6 (Project Checklist deck): rebuilt in **Next.js** (required stack), footer "Made for MIS325",
+      daily Vercel cron hitting `/api/keepalive` so the Supabase project isn't paused before 12/22.
+      `build.mjs`, `index.html`, `app.js` replaced by `app/`, `components/`, `lib/`.
 - [ ] Next: one shared squad that the coach and every player see (team + membership tables)
 - [ ] Next: reminders/notifications before practice

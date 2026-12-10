@@ -3,7 +3,8 @@
 .env
 .env.local
 .env*.local
-# made by build.mjs
-config.js
-dist/
+# made by npm / Next.js / Vercel
+node_modules/
+.next/
+next-env.d.ts
 .vercel
